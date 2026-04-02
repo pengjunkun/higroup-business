@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>价值创造 — 商业认知体系</title>
+<style>
+  :root {
+    --bg: #f8f7f4; --text: #2c2c2a;
+    --card: #fff; --border: #d3d1c7;
+    --muted: #888780; --faint: #f0efe9;
+    --g: #1D9E75; --g-dk: #0F6E56; --g-lt: #eaf8f2;
+    --o: #D85A30; --o-dk: #993C1D; --o-lt: #fdf0eb;
+    --y: #BA7517; --y-dk: #8A5510; --y-lt: #fef5e0;
+    --b: #3574C4; --b-dk: #1E539F; --b-lt: #EBF3FD;
+    --p: #7B5EA7; --p-dk: #5A4082; --p-lt: #F3EEFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a18; --text: #d4d2c8;
+      --card: #252523; --border: #3e3d39;
+      --muted: #777570; --faint: #232320;
+      --g-dk: #5DCAA5; --g-lt: #0a2118;
+      --o-dk: #F0997B; --o-lt: #2a0f08;
+      --y-dk: #FAC775; --y-lt: #271c06;
+      --b-dk: #7AABF0; --b-lt: #0d2240;
+      --p-dk: #C4A8F5; --p-lt: #210e38;
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    line-height: 1.7; font-size: 15px;
+  }
+
+  /* ── 顶部导航 ── */
+  .top-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--card); border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--muted); text-decoration: none; font-size: 13px;
+    padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--bg); transition: color .15s;
+  }
+  .back-btn:hover { color: var(--text); }
+  .breadcrumb { font-size: 13px; color: var(--muted); }
+  .breadcrumb span { color: var(--o-dk); font-weight: 600; }
+
+  /* ── 主内容 ── */
+  .page { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* ── Hero ── */
+  .hero {
+    border-left: 5px solid var(--o);
+    padding: 20px 24px; margin-bottom: 32px;
+    background: var(--o-lt); border-radius: 0 10px 10px 0;
+  }
+  .hero-step { font-size: 12px; color: var(--o-dk); font-weight: 600;
+               letter-spacing: .5px; margin-bottom: 6px; }
+  .hero h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+  .hero-sub { font-size: 14px; color: var(--muted); }
+
+  /* ── 目录 ── */
+  .toc {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 40px; padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .toc a {
+    display: inline-block; padding: 5px 13px;
+    border-radius: 20px; font-size: 13px; text-decoration: none;
+    border: 1px solid var(--border); background: var(--card);
+    color: var(--muted); transition: all .15s;
+  }
+  .toc a:hover { border-color: var(--o); color: var(--o-dk); }
+
+  /* ── 章节 ── */
+  section { margin-bottom: 52px; }
+  .section-head {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px;
+  }
+  .section-no {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--o); color: #fff;
+    font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-head h2 { font-size: 19px; font-weight: 700; }
+
+  /* ── 子标题 ── */
+  h3 {
+    font-size: 15px; font-weight: 700;
+    margin: 24px 0 10px;
+    padding-left: 10px;
+    border-left: 3px solid var(--o);
+  }
+
+  /* ── 引言 ── */
+  blockquote {
+    margin: 16px 0;
+    padding: 12px 18px;
+    border-left: 3px solid var(--border);
+    background: var(--faint); border-radius: 0 6px 6px 0;
+    font-size: 14px; color: var(--muted); font-style: italic;
+  }
+  blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size: 12px; }
+
+  /* ── 普通文本 ── */
+  p { margin-bottom: 12px; }
+  ul, ol { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 5px; }
+
+  /* ── 卡片网格 ── */
+  .cards { display: grid; gap: 12px; margin: 14px 0; }
+  .cards.col2 { grid-template-columns: 1fr 1fr; }
+  .cards.col3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 600px) {
+    .cards.col2, .cards.col3 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    padding: 14px 16px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--card);
+    border-left: 4px solid;
+  }
+  .card.g { border-left-color: var(--g); }
+  .card.o { border-left-color: var(--o); }
+  .card.y { border-left-color: var(--y); }
+  .card.b { border-left-color: var(--b); }
+  .card.p { border-left-color: var(--p); }
+  .card .card-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .card .card-en { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .card .card-body { font-size: 13px; color: var(--muted); line-height: 1.55; }
+  .card .card-num {
+    display: inline-block; font-size: 18px; font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .card.g .card-num { color: var(--g-dk); }
+  .card.o .card-num { color: var(--o-dk); }
+  .card.y .card-num { color: var(--y-dk); }
+  .card.b .card-num { color: var(--b-dk); }
+  .card.p .card-num { color: var(--p-dk); }
+
+  /* ── 标注框 ── */
+  .callout {
+    padding: 14px 18px; border-radius: 8px;
+    margin: 16px 0; border: 1px solid;
+    font-size: 14px;
+  }
+  .callout.warn { background: var(--y-lt); border-color: var(--y); color: var(--y-dk); }
+  .callout.info { background: var(--b-lt); border-color: var(--b); color: var(--b-dk); }
+  .callout.good { background: var(--g-lt); border-color: var(--g); color: var(--g-dk); }
+  .callout strong { display: block; font-size: 13px; margin-bottom: 4px; }
+
+  /* ── 评分列表 ── */
+  .score-list { list-style: none; padding: 0; margin: 14px 0; }
+  .score-list li {
+    display: flex; align-items: baseline; gap: 10px;
+    padding: 9px 12px; border-radius: 6px;
+    background: var(--card); border: 1px solid var(--border);
+    margin-bottom: 6px; font-size: 14px;
+  }
+  .score-list li .sn {
+    min-width: 22px; height: 22px; border-radius: 50%;
+    background: var(--faint); border: 1px solid var(--border);
+    font-size: 11px; font-weight: 700; color: var(--muted);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .score-list li .sq { font-weight: 600; flex: 1; }
+  .score-list li .sh { font-size: 12px; color: var(--muted); }
+
+  /* ── 流程箭头 ── */
+  .flow-steps {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    align-items: center; margin: 16px 0;
+  }
+  .flow-step {
+    padding: 6px 14px; border-radius: 20px;
+    background: var(--card); border: 1px solid var(--border);
+    font-size: 13px; font-weight: 500;
+  }
+  .flow-arrow { color: var(--muted); font-size: 16px; }
+
+  /* ── 表格 ── */
+  .value-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 14px 0; }
+  .value-table th {
+    text-align: left; padding: 8px 12px;
+    background: var(--faint); border-bottom: 2px solid var(--border);
+    font-size: 12px; color: var(--muted); font-weight: 600;
+  }
+  .value-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); }
+  .value-table tr:last-child td { border-bottom: none; }
+  .tag {
+    display: inline-block; padding: 2px 8px; border-radius: 10px;
+    font-size: 11px; font-weight: 600;
+  }
+  .tag.conv { background: var(--b-lt); color: var(--b-dk); }
+  .tag.fidel { background: var(--p-lt); color: var(--p-dk); }
+  .tag.cost { background: var(--y-lt); color: var(--y-dk); }
+
+  /* ── 两栏对比 ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+  @media (max-width: 500px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── 页脚 ── */
+  .footer {
+    margin-top: 60px; padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .source { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<div class="top-bar">
+  <a href="index.html" class="back-btn">← 返回主图</a>
+  <div class="breadcrumb">商业运转 › <span>步骤 1 · 价值创造</span></div>
+</div>
+
+<div class="page">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-step">步骤 1 · 他方 → 我方</div>
+    <h1>价值创造</h1>
+    <div class="hero-sub">研发 · 设计 · 生产 — 把市场需求转化为有人愿意付钱的东西</div>
+  </div>
+
+  <!-- 目录 -->
+  <nav class="toc">
+    <a href="#market">一、市场铁律</a>
+    <a href="#evaluate">二、评估市场</a>
+    <a href="#forms">三、价值的形态</a>
+    <a href="#build">四、从构想到现实</a>
+    <a href="#decide">五、决策框架</a>
+  </nav>
+
+
+  <!-- ═══ SECTION 1 ═══ -->
+  <section id="market">
+    <div class="section-head">
+      <div class="section-no">一</div>
+      <h2>市场铁律 — 一切的前提</h2>
+    </div>
+
+    <blockquote>
+      市场最重要。好团队和好产品都无法拯救一个不存在的市场——不存在的市场根本不在乎你有多聪明。
+      <cite>— Marc Andreessen，Netscape 联合创始人</cite>
+    </blockquote>
+
+    <p>Dean Kamen 向 Segway 投入超过 <strong>1 亿美元</strong>，预期年销 5 万台。结果：上市 5 年合计售出 2.3 万台，不足预期的 10%。问题不是产品设计差，而是<strong>愿意花 5000 美元买这个东西的人本来就不多</strong>。</p>
+
+    <div class="callout warn">
+      <strong>核心结论</strong>
+      没有足够多的人想要你提供的东西，业务迟早失败。市场规模决定了业务的天花板。
+    </div>
+
+    <h3>核心人类驱动力（Core Human Drives）</h3>
+    <p>人们愿意付钱，是因为某种驱动力被触发。你的产品连接的驱动力越多，吸引力越强。</p>
+
+    <div class="cards col2">
+      <div class="card g">
+        <div class="card-num">①</div>
+        <div class="card-title">获取欲 Acquire</div>
+        <div class="card-body">渴望获得物质和非物质（地位、权力、影响力）。<br><br>例：零售商、投资平台、奢侈品牌</div>
+      </div>
+      <div class="card b">
+        <div class="card-num">②</div>
+        <div class="card-title">连接欲 Bond</div>
+        <div class="card-body">渴望被重视、被爱，建立社交和情感关系。<br><br>例：餐厅、婚恋平台、社交网络</div>
+      </div>
+      <div class="card p">
+        <div class="card-num">③</div>
+        <div class="card-title">求知欲 Learn</div>
+        <div class="card-body">渴望探索、满足好奇心，提升能力。<br><br>例：教育平台、书籍、培训课程</div>
+      </div>
+      <div class="card o">
+        <div class="card-num">④</div>
+        <div class="card-title">防御欲 Defend</div>
+        <div class="card-body">渴望保护自己、家人和财产，避免风险。<br><br>例：保险、安防、法律服务</div>
+      </div>
+      <div class="card y" style="grid-column: span 2;">
+        <div class="card-num">⑤</div>
+        <div class="card-title">感受欲 Feel</div>
+        <div class="card-body">渴望新鲜刺激、强烈体验、娱乐与期待感。例：电影院、游戏、体育赛事、演唱会</div>
+      </div>
+    </div>
+
+    <h3>社会地位（Social Status）</h3>
+    <p>人类天生关心他人对自己的看法。几乎所有购买决定中都有地位考量——人们倾向选择感知地位更高的选项。</p>
+    <p>在产品中加入<strong>地位信号</strong>（Status Signals），是提升吸引力最有效的方式之一。成功的产品本质上卖的是这些的某种组合：</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;">
+      <span style="padding:4px 12px;border-radius:20px;background:var(--faint);border:1px solid var(--border);font-size:13px;">💰 钱</span>
+      <span style="padding:4px 12px;border-radius:20px;background:var(--faint);border:1px solid var(--border);font-size:13px;">👑 地位</span>
+      <span style="padding:4px 12px;border-radius:20px;background:var(--faint);border:1px solid var(--border);font-size:13px;">⚡ 权力</span>
+      <span style="padding:4px 12px;border-radius:20px;background:var(--faint);border:1px solid var(--border);font-size:13px;">❤️ 爱</span>
+      <span style="padding:4px 12px;border-radius:20px;background:var(--faint);border:1px solid var(--border);font-size:13px;">📚 知识</span>
+      <span style="padding:4px 12px;border-radius:20px;background:var(--faint);border:1px solid var(--border);font-size:13px;">🛡️ 保护</span>
+      <span style="padding:4px 12px;border-radius:20px;background:var(--faint);border:1px solid var(--border);font-size:13px;">🎉 快乐</span>
+      <span style="padding:4px 12px;border-radius:20px;background:var(--faint);border:1px solid var(--border);font-size:13px;">🚀 兴奋</span>
+    </div>
+  </section>
+
+
+  <!-- ═══ SECTION 2 ═══ -->
+  <section id="evaluate">
+    <div class="section-head">
+      <div class="section-no">二</div>
+      <h2>评估市场机会</h2>
+    </div>
+
+    <h3>十种评估维度（Ten Ways to Evaluate a Market）</h3>
+    <p>每项 0–10 分，0 = 很差，10 = 极好。总分越高越值得投入：</p>
+
+    <div class="callout info" style="margin-bottom:14px;">
+      <strong>决策参考</strong>
+      ≤ 50分：放弃，去找更好的机会 ｜ 50–75分：有潜力但需大量投入 ｜ ≥ 75分：全力推进
+    </div>
+
+    <ul class="score-list">
+      <li><div class="sn">1</div><div class="sq">紧迫性</div><div class="sh">人们现在有多迫切地需要这个？</div></li>
+      <li><div class="sn">2</div><div class="sq">市场规模</div><div class="sh">有多少人在购买类似产品或服务？</div></li>
+      <li><div class="sn">3</div><div class="sq">定价潜力</div><div class="sh">典型买家最高愿意支付多少？</div></li>
+      <li><div class="sn">4</div><div class="sq">获客成本</div><div class="sh">平均获得一个新客户需要花多少钱和精力？</div></li>
+      <li><div class="sn">5</div><div class="sq">价值交付成本</div><div class="sh">创造并交付价值需要投入多少？</div></li>
+      <li><div class="sn">6</div><div class="sq">差异化程度</div><div class="sh">你的产品有多独特？竞争者多难复制？</div></li>
+      <li><div class="sn">7</div><div class="sq">进入市场速度</div><div class="sh">多快能做出东西开始销售？</div></li>
+      <li><div class="sn">8</div><div class="sq">前期投资</div><div class="sh">正式开卖之前需要投入多少资金？</div></li>
+      <li><div class="sn">9</div><div class="sq">追加销售潜力</div><div class="sh">是否有相关的二次/三次销售机会？</div></li>
+      <li><div class="sn">10</div><div class="sq">长青潜力</div><div class="sh">产品创建后，持续销售还需要多少额外投入？</div></li>
+    </ul>
+
+    <h3>竞争的隐藏好处（Hidden Benefits of Competition）</h3>
+    <p>发现别人已经在做类似的事？<strong>这是好消息</strong>，不是坏消息。竞争意味着市场已经被验证存在，你不需要从零证明有人会买单。</p>
+
+    <div class="callout good">
+      <strong>最佳策略</strong>
+      成为竞争对手的付费客户。从客户视角亲身体验他们的产品、营销、销售和交付——观察他们做了什么、没做什么，再创造更好的版本。
+    </div>
+
+    <div class="two-col" style="margin-top:20px;">
+      <div class="card o">
+        <div class="card-title">⚔️ 雇佣军法则</div>
+        <div class="card-en">Mercenary Rule</div>
+        <div class="card-body">不要纯粹为了钱而创业。纯利益驱动会让你在找到真正有价值的东西之前就放弃了。找到你愿意每天坚持改进的市场。</div>
+      </div>
+      <div class="card p">
+        <div class="card-title">✝️ 十字军法则</div>
+        <div class="card-en">Crusader Rule</div>
+        <div class="card-body">不要仅凭热情就冲进去。有趣的想法 ≠ 可行的商业模式。先用十种维度评估市场，再全力投入。</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══ SECTION 3 ═══ -->
+  <section id="forms">
+    <div class="section-head">
+      <div class="section-no">三</div>
+      <h2>价值的形态 — 你能提供什么？</h2>
+    </div>
+
+    <p>价值必须以对方愿意付钱的形式呈现。有 12 种标准形式，大多数成功业务组合使用其中多种。</p>
+
+    <h3>十二种标准价值形式（Twelve Standard Forms of Value）</h3>
+    <div class="cards col3">
+      <div class="card g">
+        <div class="card-num">1</div>
+        <div class="card-title">产品 Product</div>
+        <div class="card-body">创造有形/无形物品，高于成本出售。<br><span style="font-size:11px;color:var(--muted)">例：手机、书籍、软件</span></div>
+      </div>
+      <div class="card g">
+        <div class="card-num">2</div>
+        <div class="card-title">服务 Service</div>
+        <div class="card-body">提供帮助或协助，收取费用。<br><span style="font-size:11px;color:var(--muted)">例：理发、咨询、设计</span></div>
+      </div>
+      <div class="card g">
+        <div class="card-num">3</div>
+        <div class="card-title">共享资源 Shared Resource</div>
+        <div class="card-body">创建持久资产，供多人付费使用。<br><span style="font-size:11px;color:var(--muted)">例：健身房、游乐园、云服务</span></div>
+      </div>
+      <div class="card b">
+        <div class="card-num">4</div>
+        <div class="card-title">订阅 Subscription</div>
+        <div class="card-body">持续提供价值，收取周期性费用。<br><span style="font-size:11px;color:var(--muted)">例：Netflix、SaaS、会员制</span></div>
+      </div>
+      <div class="card b">
+        <div class="card-num">5</div>
+        <div class="card-title">转售 Resale</div>
+        <div class="card-body">从批发商低价购入，加价转卖给零售买家。<br><span style="font-size:11px;color:var(--muted)">例：超市、电商平台</span></div>
+      </div>
+      <div class="card b">
+        <div class="card-num">6</div>
+        <div class="card-title">租赁 Lease</div>
+        <div class="card-body">购买资产，按时间出租给他人使用。<br><span style="font-size:11px;color:var(--muted)">例：房屋出租、汽车租赁</span></div>
+      </div>
+      <div class="card p">
+        <div class="card-num">7</div>
+        <div class="card-title">代理 Agency</div>
+        <div class="card-body">代表他人销售其资产，收取佣金。<br><span style="font-size:11px;color:var(--muted)">例：房产中介、版权代理人</span></div>
+      </div>
+      <div class="card p">
+        <div class="card-num">8</div>
+        <div class="card-title">受众聚合 Audience Aggregation</div>
+        <div class="card-body">聚集特定受众的注意力，转卖给广告主。<br><span style="font-size:11px;color:var(--muted)">例：杂志、媒体平台、展会</span></div>
+      </div>
+      <div class="card p">
+        <div class="card-num">9</div>
+        <div class="card-title">贷款 Loan</div>
+        <div class="card-body">借出资金，收取本金+利息。<br><span style="font-size:11px;color:var(--muted)">例：银行贷款、信用卡、分期</span></div>
+      </div>
+      <div class="card o">
+        <div class="card-num">10</div>
+        <div class="card-title">期权 Option</div>
+        <div class="card-body">在特定时间内行使某种行为的权利。<br><span style="font-size:11px;color:var(--muted)">例：电影票、优惠券、预购权</span></div>
+      </div>
+      <div class="card o">
+        <div class="card-num">11</div>
+        <div class="card-title">保险 Insurance</div>
+        <div class="card-body">承担特定风险，换取定期保费收入。<br><span style="font-size:11px;color:var(--muted)">例：车险、健康险、产品保修</span></div>
+      </div>
+      <div class="card y">
+        <div class="card-num">12</div>
+        <div class="card-title">资本 Capital</div>
+        <div class="card-body">购买企业股权，获取利润分红或增值收益。<br><span style="font-size:11px;color:var(--muted)">例：天使投资、股票、风险投资</span></div>
+      </div>
+    </div>
+
+    <h3>麻烦溢价（Hassle Premium）</h3>
+    <p>麻烦越大，人们愿意付出越多。游泳池清洁套装 ¥300，但专业清洁服务每月 ¥600 依然有人买——因为<strong>省掉麻烦本身就是价值</strong>。</p>
+    <div class="callout info">
+      <strong>找商机的方法</strong>
+      去寻找人们觉得麻烦的事情。麻烦越大，溢价空间越大，商机就越真实。
+    </div>
+
+    <h3>感知价值（Perceived Value）</h3>
+    <p>客户愿意付多少钱，取决于他们认为产品有多值——而不是你认为。提升感知价值的四个方向：</p>
+    <ul>
+      <li>满足一种或多种<strong>核心人类驱动力</strong></li>
+      <li>提供清晰、易想象的<strong>最终结果</strong>（End Result）</li>
+      <li>最大化麻烦溢价，<strong>减少用户自己需要投入的精力</strong></li>
+      <li>提供<strong>地位信号</strong>，让用户在他人眼中显得更好</li>
+    </ul>
+
+    <h3>模块化、捆绑与中间化</h3>
+    <div class="cards col2" style="margin-top:12px;">
+      <div class="card g">
+        <div class="card-title">📦 模块化 Modularity</div>
+        <div class="card-body">多种价值形式可以组合提供。大多数成功业务同时使用多种形式。</div>
+      </div>
+      <div class="card b">
+        <div class="card-title">🎁 捆绑 Bundling</div>
+        <div class="card-body">将多个小产品合并为一个大包裹，提升感知价值，通常能收取更高价格。</div>
+      </div>
+      <div class="card p">
+        <div class="card-title">✂️ 拆分 Unbundling</div>
+        <div class="card-body">将大产品拆成小单元出售，打开原本不存在的销售机会。例：单曲购买 vs 整张专辑。</div>
+      </div>
+      <div class="card o">
+        <div class="card-title">🤝 中间化 Intermediation</div>
+        <div class="card-body">在买卖双方之间加入有价值的中间方（如经纪人）；或去除不必要中间方以降低成本（去中间化）。</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══ SECTION 4 ═══ -->
+  <section id="build">
+    <div class="section-head">
+      <div class="section-no">四</div>
+      <h2>从构想到现实</h2>
+    </div>
+
+    <p>没有人第一次就做对。把想法变成有人买单的产品，需要经历一个迭代验证的过程。</p>
+
+    <div class="flow-steps">
+      <div class="flow-step">💡 原型</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">🔁 迭代</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">💬 反馈</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">🧪 影子测试</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">🚀 最小可行提案</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">📈 渐进增强</div>
+    </div>
+
+    <h3>原型（Prototype）</h3>
+    <p>想法本身没有价值，<strong>能否在现实中实现才是关键</strong>。尽早展示你的原型——不需要完美，只需让潜在客户理解你在做什么并给出反馈。"秘密模式"开发会让你错失最宝贵的早期学习机会。</p>
+
+    <h3>迭代循环（Iteration Cycle）</h3>
+    <p>迭代是一种结构化学习方法，基于科学方法：</p>
+    <ol>
+      <li>观察现状，识别可以改进的点</li>
+      <li>设计实验，确定判断成功的指标</li>
+      <li>执行实验，收集数据</li>
+      <li>评估结果</li>
+      <li>接受或拒绝这个改动</li>
+    </ol>
+    <div class="callout good">
+      <strong>迭代速度（Iteration Velocity）</strong>
+      迭代越快，产品越好。让每次迭代保持小而清晰，快速完成，避免大赌注式的单次跳跃。
+    </div>
+
+    <h3>反馈（Feedback）</h3>
+    <p>获取有效反馈的关键原则：</p>
+    <ul>
+      <li><strong>找真实潜在客户，而不是亲朋好友</strong>（后者会无意识地美化反馈）</li>
+      <li>提问开放式问题，多听少说</li>
+      <li>做好心理准备——真实反馈往往不好听，这才有价值</li>
+      <li>最糟糕的反馈不是强烈批评，而是<strong>完全冷漠</strong></li>
+      <li>尽可能给对方机会<strong>预购</strong>——愿意掏钱才是真正的验证</li>
+    </ul>
+
+    <h3>影子测试（Shadow Testing）</h3>
+    <p>在产品完全做好之前就开始销售。只要对潜在客户坦诚"仍在开发中"，这是完全可行的策略。</p>
+    <div class="callout info">
+      <strong>Fitbit 案例</strong>
+      Fitbit 在产品存在之前就开始接受预购。宣布产品的当天，他们只有一份描述和几张效果图，但订单开始涌入——一个月后，投资人因此有信心投入 200 万美元。一年后，第一台真正的 Fitbit 才发货。
+    </div>
+
+    <h3>最小可行提案（Minimum Viable Offer）</h3>
+    <p>产生真实销售所需的<strong>最少必要承诺</strong>。目的是用最低风险测试关键假设：</p>
+    <ul>
+      <li>不需要完整产品——只需要让对方理解并愿意购买</li>
+      <li>Fitbit 的 MVP 就是一段描述 + 几张渲染图</li>
+      <li>尽快从真实付费客户那里获得数据，而不是假设</li>
+    </ul>
+
+    <h3>关键假设（Critical Assumptions）</h3>
+    <p>每个业务都有若干"如果这不成立，一切都完蛋"的核心假设。要在大规模投入之前先识别并验证它们。</p>
+    <div class="callout warn">
+      <strong>瑜伽工作室案例</strong>
+      签 12 个月租约前的三个关键假设：① 这个社区的人愿意为瑜伽会员每月付 ¥700+；② 三个月内能招满 220 名会员；③ 月收入能持续超过 ¥15 万。任何一个假设不成立，业务就会崩溃。
+      <br><br>用几百元建一个预购页面，比签了租约再发现没有市场便宜得多。
+    </div>
+  </section>
+
+
+  <!-- ═══ SECTION 5 ═══ -->
+  <section id="decide">
+    <div class="section-head">
+      <div class="section-no">五</div>
+      <h2>做出好决策</h2>
+    </div>
+
+    <h3>九种经济价值（Nine Economic Values）</h3>
+    <p>每次购买，客户实际上都在把钱换成他们更看重的东西。这九种维度几乎覆盖了所有考量：</p>
+
+    <table class="value-table">
+      <thead>
+        <tr><th>维度</th><th>核心问题</th><th>类型</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>效能</strong> Efficacy</td><td>效果有多好？</td><td><span class="tag fidel">高保真</span></td></tr>
+        <tr><td><strong>速度</strong> Speed</td><td>多快起效？</td><td><span class="tag conv">便利</span></td></tr>
+        <tr><td><strong>可靠性</strong> Reliability</td><td>能稳定依赖吗？</td><td><span class="tag conv">便利</span></td></tr>
+        <tr><td><strong>易用性</strong> Ease of Use</td><td>使用需要多少精力？</td><td><span class="tag conv">便利</span></td></tr>
+        <tr><td><strong>灵活性</strong> Flexibility</td><td>能做多少种事情？</td><td><span class="tag conv">便利</span></td></tr>
+        <tr><td><strong>地位</strong> Status</td><td>会怎样影响他人对我的看法？</td><td><span class="tag fidel">高保真</span></td></tr>
+        <tr><td><strong>美感</strong> Aesthetic Appeal</td><td>外观/体验是否令人愉悦？</td><td><span class="tag fidel">高保真</span></td></tr>
+        <tr><td><strong>情感</strong> Emotion</td><td>使用时的感受如何？</td><td><span class="tag fidel">高保真</span></td></tr>
+        <tr><td><strong>成本</strong> Cost</td><td>需要放弃多少？</td><td><span class="tag cost">成本</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout info">
+      <strong>便利 vs 高保真（Kevin Maney）</strong>
+      几乎所有改进都可以归为提升"便利性"或"高保真度"——两者很难同时最优化。<br>
+      必胜客外卖 = 便利；高档意式餐厅 = 高保真。定位清晰，才能真正打动对应人群。
+    </div>
+
+    <h3>权衡与替代（Trade-offs & Alternatives）</h3>
+    <p>你的产品不可能满足所有人的所有诉求。Gap 公司旗下的三个品牌是经典案例：</p>
+    <div class="cards col3">
+      <div class="card b">
+        <div class="card-title">Old Navy</div>
+        <div class="card-body">强调功能性与低成本。</div>
+      </div>
+      <div class="card g">
+        <div class="card-title">Gap</div>
+        <div class="card-body">强调时尚风格，适中价位。</div>
+      </div>
+      <div class="card p">
+        <div class="card-title">Banana Republic</div>
+        <div class="card-body">强调美感与社会地位，溢价定位。</div>
+      </div>
+    </div>
+    <p>同一家公司，三种不同的权衡定位，服务三类不同偏好的客户——而不是试图用一个产品取悦所有人。</p>
+
+    <h3>相对重要性测试（Relative Importance Testing）</h3>
+    <p>问"这个功能重要吗"，所有人都说重要。真正有用的方法是<strong>让他们在选项中做取舍</strong>：</p>
+    <blockquote>
+      "以下四项，哪个最重要？哪个最不重要？" <br>
+      A. 5分钟内上菜 ｜ B. 大多数菜品在¥50以内 ｜ C. 餐厅装修精美 ｜ D. 菜单品种丰富
+    </blockquote>
+    <p>通过多组强迫选择题，就能看出客户真实的优先级排序——而不是他们"认为"自己想要什么。</p>
+  </section>
+
+
+  <!-- 页脚 -->
+  <div class="footer">
+    <a href="index.html" class="back-btn">← 返回主图</a>
+    <div class="source">内容来源：《个人MBA》Josh Kaufman · 价值创造章节</div>
+  </div>
+
+</div>
+</body>
+</html>
