@@ -23,6 +23,22 @@
       --y-dk: #FAC775; --y-lt: #271c06;
     }
   }
+  [data-theme="dark"] {
+    --bg: #1a1a18; --text: #d4d2c8;
+    --card: #252523; --border: #3e3d39;
+    --muted: #666461; --line: #4a4945;
+    --g-dk: #5DCAA5; --g-lt: #0a2118;
+    --o-dk: #F0997B; --o-lt: #2a0f08;
+    --y-dk: #FAC775; --y-lt: #271c06;
+  }
+  [data-theme="light"] {
+    --bg: #f8f7f4; --text: #2c2c2a;
+    --card: #fff; --border: #d3d1c7;
+    --muted: #888780; --line: #c8c6bc;
+    --g: #1D9E75; --g-dk: #0F6E56; --g-lt: #eaf8f2;
+    --o: #D85A30; --o-dk: #993C1D; --o-lt: #fdf0eb;
+    --y: #BA7517; --y-dk: #8A5510; --y-lt: #fef5e0;
+  }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -151,6 +167,8 @@
   .ac.clickable { cursor: pointer; transition: background .15s; border-radius: 6px; }
   .ac.clickable:hover { background: var(--o-lt); }
   .ac.clickable:hover .step-name { text-decoration: underline; text-decoration-color: var(--o); }
+  .ac.clickable.green:hover { background: var(--g-lt); }
+  .ac.clickable.green:hover .step-name { text-decoration-color: var(--g); }
 
   /* ── 循环行（跨三列）── */
   .cycle-row {
@@ -166,6 +184,19 @@
   .cycle-row .icon { font-size: 18px; }
   .cycle-row .label { font-weight: 600; }
   .cycle-row .desc { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+  /* ── 主题切换按钮 ── */
+  .theme-btn {
+    position: fixed; top: 16px; right: 16px; z-index: 999;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--card);
+    color: var(--muted); cursor: pointer;
+    font-size: 16px; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,.12);
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  .theme-btn:hover { color: var(--text); border-color: var(--text); }
 
   /* ── 图例（跨三列）── */
   .legend-row {
@@ -207,21 +238,21 @@
   <div class="ac"></div>
   <div class="er"></div>
 
-  <!-- 0. 发现需求  我方→他方 -->
+  <!-- 0. 识别市场  我方→他方 -->
   <div class="el"></div>
-  <div class="ac">
+  <div class="ac clickable green" onclick="location.href='market-identification.html'">
     <div class="step-head ltr">
       <span class="step-num g">0</span>
-      <span class="step-name">发现需求</span>
+      <span class="step-name">识别市场</span>
     </div>
     <div class="arrow-row g">
       <div class="arr-line"></div>
       <div class="arr-tip-r"></div>
     </div>
-    <div class="step-sub ltr">调研 · 观察 · 倾听</div>
+    <div class="step-sub ltr">分析 · 评估 · 选择 &nbsp;↗</div>
   </div>
   <div class="er">
-    <div class="ent o">未满足的需求<small>人们想要某种东西</small></div>
+    <div class="ent o">目标市场<small>有规模、值得进入</small></div>
   </div>
 
   <!-- 1. 价值创造  他方→我方 -->
@@ -243,7 +274,7 @@
 
   <!-- 2. 营销  我方→他方 -->
   <div class="el"></div>
-  <div class="ac">
+  <div class="ac clickable green" onclick="location.href='marketing.html'">
     <div class="step-head ltr">
       <span class="step-num g">2</span>
       <span class="step-name">营销</span>
@@ -252,7 +283,7 @@
       <div class="arr-line"></div>
       <div class="arr-tip-r"></div>
     </div>
-    <div class="step-sub ltr">传播 · 内容 · 曝光</div>
+    <div class="step-sub ltr">传播 · 内容 · 曝光 &nbsp;↗</div>
   </div>
   <div class="er">
     <div class="ent o">市场认知<small>人们知道你的存在</small></div>
@@ -327,5 +358,24 @@
   </div>
 
 </div>
+<!-- 主题切换按钮 -->
+<button class="theme-btn" onclick="toggleTheme()" title="切换深色/浅色">◐</button>
+
+<script>
+  (function () {
+    var saved = localStorage.getItem('theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+  })();
+
+  function toggleTheme() {
+    var html = document.documentElement;
+    var current = html.getAttribute('data-theme');
+    var isDark = current === 'dark' ||
+      (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = isDark ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  }
+</script>
 </body>
 </html>

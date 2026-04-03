@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>营销 — 商业认知体系</title>
+<style>
+  :root {
+    --bg: #f8f7f4; --text: #2c2c2a;
+    --card: #fff; --border: #d3d1c7;
+    --muted: #888780; --faint: #f0efe9;
+    --g: #1D9E75; --g-dk: #0F6E56; --g-lt: #eaf8f2;
+    --o: #D85A30; --o-dk: #993C1D; --o-lt: #fdf0eb;
+    --y: #BA7517; --y-dk: #8A5510; --y-lt: #fef5e0;
+    --b: #3574C4; --b-dk: #1E539F; --b-lt: #EBF3FD;
+    --p: #7B5EA7; --p-dk: #5A4082; --p-lt: #F3EEFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a18; --text: #d4d2c8;
+      --card: #252523; --border: #3e3d39;
+      --muted: #777570; --faint: #232320;
+      --g-dk: #5DCAA5; --g-lt: #0a2118;
+      --o-dk: #F0997B; --o-lt: #2a0f08;
+      --y-dk: #FAC775; --y-lt: #271c06;
+      --b-dk: #7AABF0; --b-lt: #0d2240;
+      --p-dk: #C4A8F5; --p-lt: #210e38;
+    }
+  }
+  [data-theme="dark"] {
+    --bg: #1a1a18; --text: #d4d2c8;
+    --card: #252523; --border: #3e3d39;
+    --muted: #777570; --faint: #232320;
+    --g-dk: #5DCAA5; --g-lt: #0a2118;
+    --o-dk: #F0997B; --o-lt: #2a0f08;
+    --y-dk: #FAC775; --y-lt: #271c06;
+    --b-dk: #7AABF0; --b-lt: #0d2240;
+    --p-dk: #C4A8F5; --p-lt: #210e38;
+  }
+  [data-theme="light"] {
+    --bg: #f8f7f4; --text: #2c2c2a;
+    --card: #fff; --border: #d3d1c7;
+    --muted: #888780; --faint: #f0efe9;
+    --g: #1D9E75; --g-dk: #0F6E56; --g-lt: #eaf8f2;
+    --o: #D85A30; --o-dk: #993C1D; --o-lt: #fdf0eb;
+    --y: #BA7517; --y-dk: #8A5510; --y-lt: #fef5e0;
+    --b: #3574C4; --b-dk: #1E539F; --b-lt: #EBF3FD;
+    --p: #7B5EA7; --p-dk: #5A4082; --p-lt: #F3EEFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    line-height: 1.7; font-size: 15px;
+  }
+
+  /* ── 顶部导航 ── */
+  .top-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--card); border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--muted); text-decoration: none; font-size: 13px;
+    padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--bg); transition: color .15s;
+  }
+  .back-btn:hover { color: var(--text); }
+  .breadcrumb { font-size: 13px; color: var(--muted); }
+  .breadcrumb span { color: var(--g-dk); font-weight: 600; }
+
+  /* ── 主内容 ── */
+  .page { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* ── Hero ── */
+  .hero {
+    border-left: 5px solid var(--g);
+    padding: 20px 24px; margin-bottom: 32px;
+    background: var(--g-lt); border-radius: 0 10px 10px 0;
+  }
+  .hero-step { font-size: 12px; color: var(--g-dk); font-weight: 600;
+               letter-spacing: .5px; margin-bottom: 6px; }
+  .hero h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+  .hero-sub { font-size: 14px; color: var(--muted); }
+
+  /* ── 目录 ── */
+  .toc {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 40px; padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .toc a {
+    display: inline-block; padding: 5px 13px;
+    border-radius: 20px; font-size: 13px; text-decoration: none;
+    border: 1px solid var(--border); background: var(--card);
+    color: var(--muted); transition: all .15s;
+  }
+  .toc a:hover { border-color: var(--g); color: var(--g-dk); }
+
+  /* ── 章节 ── */
+  section { margin-bottom: 52px; }
+  .section-head {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px;
+  }
+  .section-no {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--g); color: #fff;
+    font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-head h2 { font-size: 19px; font-weight: 700; }
+
+  /* ── 子标题 ── */
+  h3 {
+    font-size: 15px; font-weight: 700;
+    margin: 24px 0 10px;
+    padding-left: 10px;
+    border-left: 3px solid var(--g);
+  }
+
+  /* ── 引言 ── */
+  blockquote {
+    margin: 16px 0;
+    padding: 12px 18px;
+    border-left: 3px solid var(--border);
+    background: var(--faint); border-radius: 0 6px 6px 0;
+    font-size: 14px; color: var(--muted); font-style: italic;
+  }
+  blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size: 12px; }
+
+  /* ── 普通文本 ── */
+  p { margin-bottom: 12px; }
+  ul, ol { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 5px; }
+
+  /* ── 卡片网格 ── */
+  .cards { display: grid; gap: 12px; margin: 14px 0; }
+  .cards.col2 { grid-template-columns: 1fr 1fr; }
+  .cards.col3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 600px) {
+    .cards.col2, .cards.col3 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    padding: 14px 16px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--card);
+    border-left: 4px solid;
+  }
+  .card.g { border-left-color: var(--g); }
+  .card.o { border-left-color: var(--o); }
+  .card.y { border-left-color: var(--y); }
+  .card.b { border-left-color: var(--b); }
+  .card.p { border-left-color: var(--p); }
+  .card .card-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .card .card-en { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .card .card-body { font-size: 13px; color: var(--muted); line-height: 1.55; }
+  .card .card-num {
+    display: inline-block; font-size: 18px; font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .card.g .card-num { color: var(--g-dk); }
+  .card.o .card-num { color: var(--o-dk); }
+  .card.y .card-num { color: var(--y-dk); }
+  .card.b .card-num { color: var(--b-dk); }
+  .card.p .card-num { color: var(--p-dk); }
+
+  /* ── 标注框 ── */
+  .callout {
+    padding: 14px 18px; border-radius: 8px;
+    margin: 16px 0; border: 1px solid;
+    font-size: 14px;
+  }
+  .callout.warn { background: var(--y-lt); border-color: var(--y); color: var(--y-dk); }
+  .callout.info { background: var(--b-lt); border-color: var(--b); color: var(--b-dk); }
+  .callout.good { background: var(--g-lt); border-color: var(--g); color: var(--g-dk); }
+  .callout strong { display: block; font-size: 13px; margin-bottom: 4px; }
+
+  /* ── 流程步骤 ── */
+  .flow-steps {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    align-items: center; margin: 16px 0;
+  }
+  .flow-step {
+    padding: 6px 14px; border-radius: 20px;
+    background: var(--card); border: 1px solid var(--border);
+    font-size: 13px; font-weight: 500;
+  }
+  .flow-arrow { color: var(--muted); font-size: 16px; }
+
+  /* ── 漏斗图 ── */
+  .funnel {
+    margin: 16px 0;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .funnel-step {
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--g);
+    display: flex; align-items: baseline; gap: 10px;
+    font-size: 14px;
+  }
+  .funnel-step .fn { font-weight: 700; color: var(--g-dk); min-width: 20px; }
+  .funnel-step .ft { font-weight: 600; }
+  .funnel-step .fd { color: var(--muted); font-size: 13px; }
+
+  /* ── 对比列 ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+  @media (max-width: 500px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── 表格 ── */
+  .value-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 14px 0; }
+  .value-table th {
+    text-align: left; padding: 8px 12px;
+    background: var(--faint); border-bottom: 2px solid var(--border);
+    font-size: 12px; color: var(--muted); font-weight: 600;
+  }
+  .value-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); }
+  .value-table tr:last-child td { border-bottom: none; }
+
+  /* ── 标签 ── */
+  .tag {
+    display: inline-block; padding: 2px 8px; border-radius: 10px;
+    font-size: 11px; font-weight: 600;
+  }
+  .tag.g { background: var(--g-lt); color: var(--g-dk); }
+  .tag.o { background: var(--o-lt); color: var(--o-dk); }
+  .tag.y { background: var(--y-lt); color: var(--y-dk); }
+  .tag.b { background: var(--b-lt); color: var(--b-dk); }
+
+  /* ── 主题切换按钮 ── */
+  .theme-btn {
+    margin-left: auto;
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    border: 1px solid var(--border); background: var(--bg);
+    color: var(--muted); cursor: pointer;
+    font-size: 15px; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    transition: color .15s, border-color .15s;
+  }
+  .theme-btn:hover { color: var(--text); border-color: var(--text); }
+
+  /* ── 页脚 ── */
+  .footer {
+    margin-top: 60px; padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .source { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<div class="top-bar">
+  <a href="index.html" class="back-btn">← 返回主图</a>
+  <div class="breadcrumb">商业运转 › <span>步骤 2 · 营销</span></div>
+  <button class="theme-btn" onclick="toggleTheme()" title="切换深色/浅色">◐</button>
+</div>
+
+<div class="page">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-step">步骤 2 · 我方 → 他方</div>
+    <h1>营销</h1>
+    <div class="hero-sub">传播 · 内容 · 曝光 — 让合适的人注意到你，并想要你提供的东西</div>
+  </div>
+
+  <!-- 目录 -->
+  <nav class="toc">
+    <a href="#s1">① 营销的本质</a>
+    <a href="#s2">② 找到对的人</a>
+    <a href="#s3">③ 激发购买欲</a>
+    <a href="#s4">④ 赢得行动</a>
+    <a href="#s5">⑤ 持续传播</a>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       Section 1: 营销的本质
+  ══════════════════════════════════════ -->
+  <section id="s1">
+    <div class="section-head">
+      <div class="section-no">1</div>
+      <h2>营销的本质</h2>
+    </div>
+
+    <blockquote>
+      营销的核心任务是：让潜在客户注意到你，并想要你所提供的东西。
+      <cite>— Personal MBA</cite>
+    </blockquote>
+
+    <h3>营销 Marketing</h3>
+    <p>营销是<strong>吸引注意力并建立兴趣</strong>的过程。它不是销售，而是为销售铺路——让人们知道你的存在，并对你所提供的东西产生足够的兴趣，愿意进一步了解。</p>
+    <p>营销效果取决于两件事：<strong>找到对的人</strong>（他们本就有需求），<strong>传递对的信息</strong>（激起他们的欲望）。</p>
+
+    <h3>注意力 Attention</h3>
+    <p>注意力是营销的起点。没有注意力，一切都不会发生。人的注意力极其有限，每天被数千条信息轰炸，能真正留下印象的寥寥无几。</p>
+    <div class="callout warn">
+      <strong>⚠ 注意力稀缺法则</strong>
+      你只有几秒钟的时间抓住一个人的注意力。如果你的信息不能立刻引发共鸣，它就会消失在噪音中。
+    </div>
+
+    <h3>接受度 Receptivity</h3>
+    <p>人们只有在<strong>对某件事感兴趣时</strong>才会真正接收相关信息。向一个不饿的人推销食物，效果几乎为零；但当他饥肠辘辘时，同样的信息会立刻抓住他。</p>
+    <p>好的营销不是打扰，而是<strong>在对的时机出现在对的人面前</strong>。接受度越高，营销效率越高。</p>
+
+    <div class="cards col2">
+      <div class="card g">
+        <div class="card-title">高接受度场景</div>
+        <div class="card-body">主动搜索、刚遇到问题、正在做相关决策时——此时任何相关信息都是"好消息"</div>
+      </div>
+      <div class="card o">
+        <div class="card-title">低接受度场景</div>
+        <div class="card-body">随机打断、与当下无关、重复轰炸——此时同样的信息被感知为"垃圾"</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       Section 2: 找到对的人
+  ══════════════════════════════════════ -->
+  <section id="s2">
+    <div class="section-head">
+      <div class="section-no">2</div>
+      <h2>找到对的人</h2>
+    </div>
+
+    <p>营销最大的浪费，是把信息传递给根本不会买的人。找对目标，才能事半功倍。</p>
+
+    <h3>最可能的买家 Probable Purchaser</h3>
+    <p>不是所有人都是你的客户。<strong>最可能的买家</strong>是那些：有明确需求、有购买能力、有决策权，且最容易被你触达的人。</p>
+    <p>把有限的营销资源聚焦在这群人身上，而不是试图说服所有人。描述你的理想客户越具体，你的营销就越有效。</p>
+    <div class="callout good">
+      <strong>✓ 实践建议</strong>
+      写下一个具体的人：他叫什么名字？多大年纪？有什么烦恼？周末做什么？越具体越好——营销信息要像写给这个人的一封信。
+    </div>
+
+    <h3>专注度 Preoccupation</h3>
+    <p>人们大部分时间都在想自己的事——自己的问题、目标、担忧。他们对你的产品几乎不感兴趣，除非<strong>它直接关联到他们自己的生活</strong>。</p>
+    <p>好的营销信息要从"客户的世界"出发，而不是从"我们的产品"出发。先说出他们的处境和感受，再介绍你的解决方案。</p>
+
+    <h3>认知阶梯 Levels of Awareness</h3>
+    <p>潜在客户对你和他们自己需求的了解程度，决定了你应该用什么样的信息切入：</p>
+    <div class="funnel">
+      <div class="funnel-step">
+        <span class="fn">5</span>
+        <span class="ft">完全不知道</span>
+        <span class="fd">不知道自己有问题，也不知道你的存在</span>
+      </div>
+      <div class="funnel-step">
+        <span class="fn">4</span>
+        <span class="ft">知道有问题</span>
+        <span class="fd">感受到了痛苦，但不知道原因或解决方法</span>
+      </div>
+      <div class="funnel-step">
+        <span class="fn">3</span>
+        <span class="ft">知道有解决方案</span>
+        <span class="fd">知道有解法，但不知道你的产品</span>
+      </div>
+      <div class="funnel-step">
+        <span class="fn">2</span>
+        <span class="ft">知道你的产品</span>
+        <span class="fd">知道你，但还没确定是否适合自己</span>
+      </div>
+      <div class="funnel-step">
+        <span class="fn">1</span>
+        <span class="ft">准备购买</span>
+        <span class="fd">已经决定买，只需要一个触发点</span>
+      </div>
+    </div>
+    <p>向处于不同层级的人，使用不同的沟通方式——对准备购买的人说细节，对完全不知情的人先唤起共鸣。</p>
+
+    <h3>市场切入点 Point of Market Entry</h3>
+    <p>最好的营销时机，是在人们<strong>刚开始寻找解决方案的那一刻</strong>。这个关键节点称为市场切入点——此时他们接受度最高，竞争干扰最少。</p>
+    <p>识别常见的切入点：刚换工作、刚有了孩子、刚搬家、刚遇到某个问题……在这些时刻出现，营销效果成倍提升。</p>
+
+    <h3>可触达性 Addressability</h3>
+    <p>再好的目标群体，如果你无法触达他们，也没有意义。<strong>可触达性</strong>是指：你是否有渠道、有方法、有预算，把信息传递到这群人面前？</p>
+    <div class="cards col2">
+      <div class="card b">
+        <div class="card-title">高可触达</div>
+        <div class="card-body">有聚集平台（特定社群、行业展会、精准媒体），或可以直接联系到决策者</div>
+      </div>
+      <div class="card y">
+        <div class="card-title">低可触达</div>
+        <div class="card-body">群体分散、没有聚集点，或触达成本远高于客户终身价值</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       Section 3: 激发购买欲
+  ══════════════════════════════════════ -->
+  <section id="s3">
+    <div class="section-head">
+      <div class="section-no">3</div>
+      <h2>激发购买欲</h2>
+    </div>
+
+    <p>抓住注意力之后，下一步是让人们<strong>真的想要</strong>你提供的东西。这需要理解人们真正的动机，并用正确的方式呈现价值。</p>
+
+    <h3>值得谈论 Remarkability</h3>
+    <p>人们只会谈论真正特别的东西。<strong>值得谈论</strong>意味着你的产品或服务在某个维度上极其出色——足以让人忍不住分享给别人。</p>
+    <p>平庸不会产生口碑。要么在某方面极致，要么做出完全不同寻常的东西。</p>
+    <blockquote>
+      "在一条高速公路上，第一百头牛看起来和第一头一样。但如果你看到一头紫色的牛，你会停下来。"
+      <cite>— Seth Godin</cite>
+    </blockquote>
+
+    <h3>最终结果 End Result</h3>
+    <p>客户买的不是你的产品，而是<strong>使用产品之后的生活状态</strong>。他们买钻头，是因为想要墙上有个洞；他们买健身课，是因为想要自信的身材。</p>
+    <p>营销信息要聚焦于"之后的世界"，而不是功能参数清单。描述客户使用你的产品后，生活将如何改变。</p>
+
+    <h3>欲望 Desire</h3>
+    <p>欲望是驱动购买的核心力量。人们购买是因为他们<strong>想要某种感觉</strong>：安全感、归属感、地位感、快乐或解脱。</p>
+    <p>理解客户真正渴望的是什么（往往不是他们说出口的那个），才能触动真正的购买动机。功能满足需求，情感触发欲望。</p>
+
+    <h3>可视化 Visualization</h3>
+    <p>帮助潜在客户在脑海中<strong>提前体验</strong>拥有你产品后的感觉。越具体、越生动的画面，越能激起想要拥有的冲动。</p>
+    <p>用图片、视频、故事、演示——让他们看到、感受到"之后的自己"，而不只是阅读文字描述。</p>
+
+    <h3>框架 Framing</h3>
+    <p>同样的东西，用不同的方式呈现，会产生截然不同的感知。<strong>框架</strong>就是你选择如何包装和呈现信息——它直接影响人们如何评价你的产品。</p>
+    <div class="cards col3">
+      <div class="card g">
+        <div class="card-title">损失框架</div>
+        <div class="card-body">"不这样做，你会失去什么"——激活损失厌恶，通常更有说服力</div>
+      </div>
+      <div class="card b">
+        <div class="card-title">收益框架</div>
+        <div class="card-body">"这样做，你会得到什么"——激励正向想象，适合低风险决策</div>
+      </div>
+      <div class="card p">
+        <div class="card-title">对比框架</div>
+        <div class="card-body">"与竞品相比，你将……"——锚定参照物，突出差异化优势</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       Section 4: 赢得行动
+  ══════════════════════════════════════ -->
+  <section id="s4">
+    <div class="section-head">
+      <div class="section-no">4</div>
+      <h2>赢得行动</h2>
+    </div>
+
+    <p>兴趣不等于行动。营销的终点是让人们<strong>迈出第一步</strong>——哪怕只是留下邮件地址或试用一次。</p>
+
+    <h3>免费 Free</h3>
+    <p>"免费"是营销中最强大的词之一。它消除了尝试的门槛，让人们可以在没有风险的情况下体验你的价值。</p>
+    <p>免费策略的核心逻辑：<strong>先让人体验，再转化为付费客户</strong>。免费试用、免费样品、免费内容——都是降低第一步阻力的有效方式。</p>
+    <div class="callout info">
+      <strong>💡 注意边界</strong>
+      免费必须有策略，而不是无底线给予。要明确免费的范围，以及从免费到付费的转化路径。无法转化的免费只是成本。
+    </div>
+
+    <h3>许可 Permission</h3>
+    <p>比起打扰，更好的方式是获得对方主动允许你与他们沟通的权利。<strong>许可营销</strong>意味着：人们自愿订阅、关注、加入——他们期待你的信息，而不是逃避。</p>
+    <p>许可是一种资产。邮件列表、公众号关注者、社群成员——这些都是你可以反复低成本触达的许可资源。</p>
+
+    <h3>钩子 Hook</h3>
+    <p>钩子是<strong>让人停下来、想了解更多</strong>的那一个点。一个好的钩子可以是一个惊人的数字、一个反直觉的观点、一个直击痛点的问题，或者一个强烈的承诺。</p>
+    <div class="cards col2">
+      <div class="card g">
+        <div class="card-title">好钩子的特征</div>
+        <div class="card-body">立刻引发"这和我有关"或"这太意外了"的反应；让人想继续看下去</div>
+      </div>
+      <div class="card o">
+        <div class="card-title">钩子的位置</div>
+        <div class="card-body">标题、第一句话、封面图、广告开头——钩子必须在前三秒出现</div>
+      </div>
+    </div>
+
+    <h3>行动号召 Call to Action</h3>
+    <p>人们需要被明确告知下一步做什么。<strong>行动号召</strong>是直接、清晰地说出你希望他们采取的行动——"立即注册""免费下载""预约体验"。</p>
+    <p>模糊的结尾会导致大量流失。每一个营销触点都应该有一个清晰的下一步指引，且只有一个（避免选择困难）。</p>
+
+    <h3>演示 Demonstration</h3>
+    <p>百闻不如一见。<strong>演示</strong>是消除疑虑、建立信任最直接的方式。让潜在客户亲眼看到、亲手体验产品的效果，比任何文字描述都有说服力。</p>
+    <p>视频演示、现场体验、案例展示、用户评价——都是"让结果说话"的演示形式。</p>
+
+    <h3>资格筛选 Qualification</h3>
+    <p>不是所有人都值得你花时间。<strong>资格筛选</strong>是主动识别并过滤出真正适合你的客户的过程——它让你把精力集中在最可能成交、最有价值的潜在客户身上。</p>
+    <p>筛选可以是问卷、申请表、初步咨询，也可以通过定价本身来完成（价格过滤掉不认可价值的人）。</p>
+    <div class="callout warn">
+      <strong>⚠ 反直觉的真相</strong>
+      主动说"我们不适合所有人"，反而会增加真正目标客户的信任感和购买欲。排他性创造吸引力。
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       Section 5: 持续传播
+  ══════════════════════════════════════ -->
+  <section id="s5">
+    <div class="section-head">
+      <div class="section-no">5</div>
+      <h2>持续传播</h2>
+    </div>
+
+    <p>最好的营销不需要你一直推——它会自己流传。持续传播的关键在于：故事、话题性，以及真实积累的口碑。</p>
+
+    <h3>叙事 Narrative</h3>
+    <p>人类天生是故事动物。比起数据和逻辑，<strong>故事更容易被记住、被传播、被认同</strong>。好的品牌叙事让人们不只是购买产品，而是认同一种价值观或世界观。</p>
+    <p>你的品牌故事应该包含：你为什么存在、你帮助了谁、他们的生活因此如何改变。</p>
+    <div class="cards col2">
+      <div class="card g">
+        <div class="card-title">好故事的结构</div>
+        <div class="card-body">有主角（客户）、有冲突（问题）、有转折（你的产品）、有结局（美好的之后）</div>
+      </div>
+      <div class="card b">
+        <div class="card-title">故事的传播力</div>
+        <div class="card-body">人们不会转发参数表，但会分享打动自己的故事——故事是天然的病毒载体</div>
+      </div>
+    </div>
+
+    <h3>话题性 Controversy</h3>
+    <p>适度的争议性会加速传播。当你表达一个清晰的立场，必然会有人强烈认同，也有人不认同——<strong>这种张力本身就会引发讨论</strong>。</p>
+    <p>试图让所有人满意，往往意味着没有人会特别在意你。鲜明的立场吸引真正的拥护者，同时自然过滤掉不适合的客户。</p>
+    <div class="callout warn">
+      <strong>⚠ 边界</strong>
+      话题性应该来自真实的价值观和立场，而不是为了博眼球而刻意制造负面争议。后者会损害长期信任。
+    </div>
+
+    <h3>口碑 Reputation</h3>
+    <p>口碑是营销的终极形态——它由真实客户的真实体验自然形成，是所有营销手段中<strong>可信度最高、成本最低、持续时间最长</strong>的一种。</p>
+    <p>好口碑的基础不是营销技巧，而是产品本身和服务体验。每一次超预期的交付，都是在为未来的营销投资。</p>
+
+    <div class="cards col3">
+      <div class="card g">
+        <div class="card-title">口碑的来源</div>
+        <div class="card-body">产品超出预期、服务令人惊喜、问题被迅速解决——任何"哇，真没想到"的时刻</div>
+      </div>
+      <div class="card b">
+        <div class="card-title">口碑的放大</div>
+        <div class="card-body">主动邀请评价、创造分享场景、激励转介绍——让满意的客户更容易传播</div>
+      </div>
+      <div class="card p">
+        <div class="card-title">口碑的保护</div>
+        <div class="card-body">快速响应负面反馈、诚实面对失误——一次糟糕的处理比糟糕本身伤害更大</div>
+      </div>
+    </div>
+
+    <!-- 营销全流程总结 -->
+    <h3>营销全流程</h3>
+    <div class="flow-steps">
+      <div class="flow-step">发现目标客户</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">抓住注意力</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">激发欲望</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">行动号召</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">建立许可关系</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">积累口碑</div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <div class="footer">
+    <div class="source">内容来源：Personal MBA · Josh Kaufman</div>
+    <a href="index.html" class="back-btn">← 返回主图</a>
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    var saved = localStorage.getItem('theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+  })();
+
+  function toggleTheme() {
+    var html = document.documentElement;
+    var current = html.getAttribute('data-theme');
+    var isDark = current === 'dark' ||
+      (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = isDark ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  }
+</script>
+</body>
+</html>
