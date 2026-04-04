@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>商业运转的核心环节</title>
+<title>HiGroup 商业认知</title>
 <style>
   :root {
     --bg: #f8f7f4; --text: #2c2c2a;
     --card: #fff; --border: #d3d1c7;
-    --muted: #888780; --line: #c8c6bc;
+    --muted: #888780; --faint: #f0efe9;
     --g: #1D9E75; --g-dk: #0F6E56; --g-lt: #eaf8f2;
     --o: #D85A30; --o-dk: #993C1D; --o-lt: #fdf0eb;
     --y: #BA7517; --y-dk: #8A5510; --y-lt: #fef5e0;
@@ -17,7 +17,7 @@
     :root {
       --bg: #1a1a18; --text: #d4d2c8;
       --card: #252523; --border: #3e3d39;
-      --muted: #666461; --line: #4a4945;
+      --muted: #666461; --faint: #232320;
       --g-dk: #5DCAA5; --g-lt: #0a2118;
       --o-dk: #F0997B; --o-lt: #2a0f08;
       --y-dk: #FAC775; --y-lt: #271c06;
@@ -26,7 +26,7 @@
   [data-theme="dark"] {
     --bg: #1a1a18; --text: #d4d2c8;
     --card: #252523; --border: #3e3d39;
-    --muted: #666461; --line: #4a4945;
+    --muted: #666461; --faint: #232320;
     --g-dk: #5DCAA5; --g-lt: #0a2118;
     --o-dk: #F0997B; --o-lt: #2a0f08;
     --y-dk: #FAC775; --y-lt: #271c06;
@@ -34,7 +34,7 @@
   [data-theme="light"] {
     --bg: #f8f7f4; --text: #2c2c2a;
     --card: #fff; --border: #d3d1c7;
-    --muted: #888780; --line: #c8c6bc;
+    --muted: #888780; --faint: #f0efe9;
     --g: #1D9E75; --g-dk: #0F6E56; --g-lt: #eaf8f2;
     --o: #D85A30; --o-dk: #993C1D; --o-lt: #fdf0eb;
     --y: #BA7517; --y-dk: #8A5510; --y-lt: #fef5e0;
@@ -45,145 +45,102 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: var(--bg); color: var(--text);
     display: flex; justify-content: center;
-    padding: 40px 20px;
+    padding: 48px 20px 80px;
   }
 
-  /* ═══════════════════════════════
-     序列图主容器
-     3列: [我方实体 | 动作箭头 | 他方实体]
-  ═══════════════════════════════ */
-  .seq {
-    width: 100%; max-width: 740px;
-    display: grid;
-    grid-template-columns: 200px 1fr 200px;
+  /* ── 主容器 ── */
+  .steps {
+    width: 100%; max-width: 580px;
+    display: flex; flex-direction: column;
   }
 
-  /* ── 列头 ── */
-  .hd-left, .hd-mid, .hd-right {
-    padding: 11px 14px;
-    font-size: 13px; font-weight: 600;
+  /* ── 页面标题 ── */
+  .page-title {
     text-align: center;
+    margin-bottom: 48px;
   }
-  .hd-left  { background: var(--g-lt); color: var(--g-dk);
-               border: 1px solid var(--g); border-radius: 8px 0 0 8px; }
-  .hd-right { background: var(--o-lt); color: var(--o-dk);
-               border: 1px solid var(--o); border-right-width: 1px;
-               border-radius: 0 8px 8px 0; }
-  .hd-mid   { background: var(--bg); border-top: 1px solid var(--border);
-               border-bottom: 1px solid var(--border); }
+  .page-title h1 { font-size: 22px; font-weight: 800; }
 
-  /* ── 实体列（带生命线）── */
-  .el, .er {
-    display: flex;
-    align-items: center;
-    padding: 10px 0;
-    position: relative;
-    min-height: 70px;
+  /* ── 阶段标题 ── */
+  .phase-hd {
+    display: flex; align-items: center; gap: 14px;
+    padding: 0 0 16px;
+    margin-bottom: 4px;
   }
-  /* 生命线 = 内侧竖虚线 */
-  .el { justify-content: flex-end;  border-right: 2px dashed var(--line); padding-right: 14px; }
-  .er { justify-content: flex-start; border-left:  2px dashed var(--line); padding-left:  14px; }
+  .phase-hd.sell { margin-top: 40px; }
+  .ph-label { font-size: 20px; font-weight: 900; letter-spacing: -.3px; color: var(--text); }
+  .ph-rule { flex: 1; height: 1px; background: var(--border); }
+  .ph-sub { font-size: 12px; color: var(--muted); }
 
-  /* 实体框 */
-  .ent {
-    max-width: 175px;
-    padding: 8px 12px;
-    border-radius: 7px;
-    border: 1px solid var(--border);
-    border-left: 3px solid;
+  /* ── 步骤卡片 ── */
+  .step-card {
+    display: flex; align-items: flex-start; gap: 18px;
+    padding: 18px 20px;
+    border-radius: 12px;
     background: var(--card);
-    font-size: 13px; font-weight: 500;
-    line-height: 1.35;
-    position: relative; z-index: 1;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+    text-decoration: none; color: inherit;
+    transition: box-shadow .15s;
   }
-  .ent small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
-  .ent.g { border-left-color: var(--g); }
-  .ent.o { border-left-color: var(--o); }
-  .ent.y { border-left-color: var(--y); }
+  a.step-card:hover { box-shadow: 0 3px 14px rgba(0,0,0,.07); border-color: var(--muted); }
 
-  /* ── 箭头列 ── */
-  .ac {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 18px;
-    min-height: 70px;
-    gap: 5px;
+  /* 步骤编号徽章 */
+  .step-badge {
+    width: 28px; height: 28px; border-radius: 50%;
+    font-size: 13px; font-weight: 700;
+    border: 2px solid var(--border);
+    color: var(--muted);
+    background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
   }
 
-  .step-head {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    align-self: stretch; /* stretch so we can align num */
-  }
-  .step-head.ltr { justify-content: flex-start; }
-  .step-head.rtl { justify-content: flex-end; }
+  /* 内容区 */
+  .step-body { flex: 1; min-width: 0; }
+  .step-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .step-desc { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
 
-  .step-num {
-    font-size: 22px; font-weight: 800; line-height: 1;
+  /* 产出标签 */
+  .step-outs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .out-tag {
+    font-size: 11px; font-weight: 600;
+    padding: 3px 9px; border-radius: 20px; border: 1px solid;
   }
-  .step-num.g { color: var(--g-dk); }
-  .step-num.o { color: var(--o-dk); }
-  .step-num.y { color: var(--y-dk); }
+  .out-tag.g { color: var(--g-dk); background: var(--g-lt); border-color: var(--g); }
+  .out-tag.o { color: var(--o-dk); background: var(--o-lt); border-color: var(--o); }
+  .out-tag.y { color: var(--y-dk); background: var(--y-lt); border-color: var(--y); }
 
-  .step-name {
-    font-size: 15px; font-weight: 600;
+  /* 可点击指示 */
+  .step-arrow {
+    color: var(--muted); font-size: 18px;
+    align-self: center; flex-shrink: 0;
+    transition: color .15s, transform .15s;
   }
+  a.step-card:hover .step-arrow { color: var(--text); transform: translateX(2px); }
 
-  /* 箭头行 */
-  .arrow-row {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    color: var(--line);
+  /* ── 底部图例 ── */
+  .legend {
+    margin-top: 32px; padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex; gap: 0; flex-wrap: wrap;
   }
-  .arr-line {
-    flex: 1; height: 2px; background: currentColor;
+  .lg-item {
+    display: flex; align-items: center; gap: 8px;
+    flex: 1; min-width: 140px;
+    padding: 8px 12px;
+    border-right: 1px solid var(--border);
   }
-  .arr-tip-r { /* 右箭头 */
-    width: 0; height: 0;
-    border: 6px solid transparent;
-    border-left: 9px solid currentColor;
+  .lg-item:last-child { border-right: none; }
+  .lg-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
   }
-  .arr-tip-l { /* 左箭头 */
-    width: 0; height: 0;
-    border: 6px solid transparent;
-    border-right: 9px solid currentColor;
-  }
-  .arrow-row.g { color: var(--g); }
-  .arrow-row.o { color: var(--o); }
-  .arrow-row.y { color: var(--y); }
-
-  .step-sub {
-    font-size: 11px; color: var(--muted);
-    align-self: stretch;
-  }
-  .step-sub.ltr { text-align: left;  }
-  .step-sub.rtl { text-align: right; }
-
-  /* ── 可点击动作块 ── */
-  .ac.clickable { cursor: pointer; transition: background .15s; border-radius: 6px; }
-  .ac.clickable:hover { background: var(--o-lt); }
-  .ac.clickable:hover .step-name { text-decoration: underline; text-decoration-color: var(--o); }
-  .ac.clickable.green:hover { background: var(--g-lt); }
-  .ac.clickable.green:hover .step-name { text-decoration-color: var(--g); }
-
-  /* ── 循环行（跨三列）── */
-  .cycle-row {
-    grid-column: 1 / -1;
-    margin-top: 8px;
-    padding: 11px 18px;
-    border: 1.5px dashed var(--y);
-    border-radius: 8px;
-    background: var(--y-lt);
-    display: flex; align-items: center; gap: 10px;
-    color: var(--y-dk); font-size: 13px;
-  }
-  .cycle-row .icon { font-size: 18px; }
-  .cycle-row .label { font-weight: 600; }
-  .cycle-row .desc { margin-left: auto; font-size: 12px; color: var(--muted); }
+  .lg-dot.g { background: var(--g); }
+  .lg-dot.o { background: var(--o); }
+  .lg-dot.y { background: var(--y); }
+  .lg-text { line-height: 1.45; }
+  .lg-title { font-size: 12px; font-weight: 700; color: var(--text); display: block; }
+  .lg-desc  { font-size: 11px; color: var(--muted); display: block; }
 
   /* ── 主题切换按钮 ── */
   .theme-btn {
@@ -197,168 +154,140 @@
     transition: color .15s, border-color .15s, background .15s;
   }
   .theme-btn:hover { color: var(--text); border-color: var(--text); }
-
-  /* ── 图例（跨三列）── */
-  .legend-row {
-    grid-column: 1 / -1;
-    display: flex; gap: 20px;
-    margin-top: 16px; padding-top: 14px;
-    border-top: 1px solid var(--border);
-    font-size: 12px; color: var(--muted);
-    align-items: center; flex-wrap: wrap;
-  }
-  .legend-item { display: flex; align-items: center; gap: 7px; }
-  .lg-ent {
-    width: 36px; height: 18px; border-radius: 4px;
-    border: 1px solid var(--border); border-left: 3px solid var(--g);
-    background: var(--card);
-  }
-  .lg-arr {
-    display: flex; align-items: center; gap: 1px;
-  }
-  .lg-line { width: 28px; height: 2px; background: var(--g); }
-  .lg-tip {
-    border: 4px solid transparent;
-    border-left: 6px solid var(--g);
-  }
 </style>
 </head>
 <body>
-<div class="seq">
+<div class="steps">
 
-  <!-- 列头 -->
-  <div class="hd-left">我方（公司）</div>
-  <div class="hd-mid"></div>
-  <div class="hd-right">他方（客户·市场）</div>
-
-  <!-- 起点: 创业者/团队 -->
-  <div class="el">
-    <div class="ent g">创业者/团队<small>一切的起点</small></div>
-  </div>
-  <div class="ac"></div>
-  <div class="er"></div>
-
-  <!-- 0. 识别市场  我方→他方 -->
-  <div class="el"></div>
-  <div class="ac clickable green" onclick="location.href='market-identification.html'">
-    <div class="step-head ltr">
-      <span class="step-num g">0</span>
-      <span class="step-name">识别市场</span>
-    </div>
-    <div class="arrow-row g">
-      <div class="arr-line"></div>
-      <div class="arr-tip-r"></div>
-    </div>
-    <div class="step-sub ltr">分析 · 评估 · 选择 &nbsp;↗</div>
-  </div>
-  <div class="er">
-    <div class="ent o">目标市场<small>有规模、值得进入</small></div>
+  <div class="page-title">
+    <h1>HiGroup 商业认知</h1>
   </div>
 
-  <!-- 1. 价值创造  他方→我方 -->
-  <div class="el">
-    <div class="ent g">产品/服务<small>有价值的东西</small></div>
-  </div>
-  <div class="ac clickable" onclick="location.href='value-creation.html'">
-    <div class="step-head rtl">
-      <span class="step-name">价值创造</span>
-      <span class="step-num o">1</span>
-    </div>
-    <div class="arrow-row o">
-      <div class="arr-tip-l"></div>
-      <div class="arr-line"></div>
-    </div>
-    <div class="step-sub rtl">研发 · 设计 · 生产 &nbsp;↗</div>
-  </div>
-  <div class="er"></div>
-
-  <!-- 2. 营销  我方→他方 -->
-  <div class="el"></div>
-  <div class="ac clickable green" onclick="location.href='marketing.html'">
-    <div class="step-head ltr">
-      <span class="step-num g">2</span>
-      <span class="step-name">营销</span>
-    </div>
-    <div class="arrow-row g">
-      <div class="arr-line"></div>
-      <div class="arr-tip-r"></div>
-    </div>
-    <div class="step-sub ltr">传播 · 内容 · 曝光 &nbsp;↗</div>
-  </div>
-  <div class="er">
-    <div class="ent o">市场认知<small>人们知道你的存在</small></div>
+  <!-- 阶段一：做出来 -->
+  <div class="phase-hd">
+    <span class="ph-label make">做出来</span>
+    <span class="ph-rule"></span>
+    <span class="ph-sub">步骤 1–3 · 创造有人愿意付钱的东西</span>
   </div>
 
-  <!-- 3. 销售  他方→我方 -->
-  <div class="el">
-    <div class="ent g">收入<small>来自客户的钱</small></div>
-  </div>
-  <div class="ac">
-    <div class="step-head rtl">
-      <span class="step-name">销售</span>
-      <span class="step-num o">3</span>
+  <a href="discovery.html" class="step-card">
+    <div class="step-badge">1</div>
+    <div class="step-body">
+      <div class="step-name">发现</div>
+      <div class="step-desc">研究市场趋势与痛点，判断这件事值不值得做</div>
+      <div class="step-outs">
+        <span class="out-tag o">市场机会</span>
+      </div>
     </div>
-    <div class="arrow-row o">
-      <div class="arr-tip-l"></div>
-      <div class="arr-line"></div>
-    </div>
-    <div class="step-sub rtl">成交 · 转化 · 谈判</div>
-  </div>
-  <div class="er"></div>
+    <span class="step-arrow">›</span>
+  </a>
 
-  <!-- 4. 价值交付  我方→他方 -->
-  <div class="el"></div>
-  <div class="ac">
-    <div class="step-head ltr">
-      <span class="step-num g">4</span>
-      <span class="step-name">价值交付</span>
+  <a href="design.html" class="step-card">
+    <div class="step-badge">2</div>
+    <div class="step-body">
+      <div class="step-name">设计</div>
+      <div class="step-desc">把市场机会转化为具体的价值形态：做什么、为谁做、怎么定价</div>
+      <div class="step-outs">
+        <span class="out-tag g">产品形态（设计方案）</span>
+      </div>
     </div>
-    <div class="arrow-row g">
-      <div class="arr-line"></div>
-      <div class="arr-tip-r"></div>
+    <span class="step-arrow">›</span>
+  </a>
+
+  <a href="validation.html" class="step-card">
+    <div class="step-badge">3</div>
+    <div class="step-body">
+      <div class="step-name">验证</div>
+      <div class="step-desc">造最小版本，推向真实市场，看有没有人真实付钱</div>
+      <div class="step-outs">
+        <span class="out-tag g">可售产品</span>
+        <span class="out-tag o">付费验证</span>
+      </div>
     </div>
-    <div class="step-sub ltr">履约 · 服务 · 体验</div>
-  </div>
-  <div class="er">
-    <div class="ent o">客户满意度<small>承诺兑现了吗？</small></div>
+    <span class="step-arrow">›</span>
+  </a>
+
+  <!-- 阶段二：卖出去 -->
+  <div class="phase-hd sell">
+    <span class="ph-label sell">卖出去</span>
+    <span class="ph-rule"></span>
+    <span class="ph-sub">步骤 4–7 · 让客户发现并购买你的产品</span>
   </div>
 
-  <!-- 5. 财务  反馈→我方 -->
-  <div class="el">
-    <div class="ent y">利润<small>足以持续经营吗？</small></div>
-  </div>
-  <div class="ac">
-    <div class="step-head rtl">
-      <span class="step-name">财务</span>
-      <span class="step-num y">5</span>
+  <a href="marketing.html" class="step-card">
+    <div class="step-badge">4</div>
+    <div class="step-body">
+      <div class="step-name">营销</div>
+      <div class="step-desc">传播内容，建立认知，让目标客户知道你的存在</div>
+      <div class="step-outs">
+        <span class="out-tag o">市场认知</span>
+      </div>
     </div>
-    <div class="arrow-row y">
-      <div class="arr-tip-l"></div>
-      <div class="arr-line"></div>
-    </div>
-    <div class="step-sub rtl">核算 · 分析 · 优化</div>
-  </div>
-  <div class="er"></div>
+    <span class="step-arrow">›</span>
+  </a>
 
-  <!-- 循环 -->
-  <div class="cycle-row">
-    <span class="icon">↻</span>
-    <span class="label">持续循环</span>
-    <span class="desc">利润支撑下一轮——发现新需求，创造新价值</span>
+  <div class="step-card">
+    <div class="step-badge">5</div>
+    <div class="step-body">
+      <div class="step-name">销售</div>
+      <div class="step-desc">跟进意向客户，处理顾虑，完成成交</div>
+      <div class="step-outs">
+        <span class="out-tag o">成交订单</span>
+        <span class="out-tag g">收入</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-badge">6</div>
+    <div class="step-body">
+      <div class="step-name">价值交付</div>
+      <div class="step-desc">履约服务，确保客户体验符合承诺</div>
+      <div class="step-outs">
+        <span class="out-tag o">客户满意度</span>
+        <span class="out-tag g">口碑与复购</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-badge">7</div>
+    <div class="step-body">
+      <div class="step-name">财务</div>
+      <div class="step-desc">核算收支，衡量商业健康度，判断能否持续经营</div>
+      <div class="step-outs">
+        <span class="out-tag y">利润</span>
+      </div>
+    </div>
   </div>
 
   <!-- 图例 -->
-  <div class="legend-row">
-    <div class="legend-item">
-      <div class="lg-ent"></div>实体（状态/结果）
+  <div class="legend">
+    <div class="lg-item">
+      <div class="lg-dot g"></div>
+      <div class="lg-text">
+        <span class="lg-title">绿色产出</span>
+        <span class="lg-desc">我方持有的资产</span>
+      </div>
     </div>
-    <div class="legend-item">
-      <div class="lg-arr"><div class="lg-line"></div><div class="lg-tip"></div></div>动作（交换方向）
+    <div class="lg-item">
+      <div class="lg-dot o"></div>
+      <div class="lg-text">
+        <span class="lg-title">橙色产出</span>
+        <span class="lg-desc">市场/客户侧的状态</span>
+      </div>
+    </div>
+    <div class="lg-item">
+      <div class="lg-dot y"></div>
+      <div class="lg-text">
+        <span class="lg-title">黄色产出</span>
+        <span class="lg-desc">财务结果</span>
+      </div>
     </div>
   </div>
 
 </div>
-<!-- 主题切换按钮 -->
+
 <button class="theme-btn" onclick="toggleTheme()" title="切换深色/浅色">◐</button>
 
 <script>
